@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armyla — Conquering Acute Myeloid Leukemia</title>
+<meta name="description" content="Armyla is a clinical-stage biotechnology company developing novel-target CAR-T therapies for acute myeloid leukemia, engineered for durable remission and built for global access.">
+<meta property="og:title" content="Armyla — Conquering Acute Myeloid Leukemia">
+<meta property="og:description" content="A clinical-stage CAR-T company targeting treatment-resistant AML — and the cost and turnaround barriers that keep cell therapy out of reach.">
+<meta property="og:image" content="assets/hero-cart.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================================
+   ARMYLA — BRAND TOKENS
+   Palette derived from the source deck theme + the CAR-T visuals.
+   Contrast accent = Signal Amber, the complement to the teal core.
+   ========================================================================= */
+:root{
+  /* Core */
+  --abyss:      #08192A;   /* deepest navy — hero base            */
+  --ink:        #0C2438;   /* dark sections                        */
+  --ocean:      #134973;   /* deck accent2 — mid blue              */
+  --teal:       #1B7994;   /* deck accent1 — primary brand         */
+  --teal-deep:  #14607A;   /* AA-safe teal for text on light       */
+  --cyan:       #45C2C7;   /* highlight, from the cell visuals     */
+  --cyan-glow:  #7BE0E0;   /* on-dark highlight                    */
+
+  /* Contrast accent */
+  --amber:      #E3B840;   /* deck accent4 — CTA / emphasis        */
+  --amber-deep: #C79B22;
+
+  /* Neutrals */
+  --text:       #14202C;
+  --text-soft:  #4A5B6B;
+  --text-faint: #647385;   /* AA-safe at small sizes on both white and surface */
+  --line:       #E1E8EE;
+  --surface:    #F6F8FA;
+  --surface-2:  #EDF2F6;
+  --white:      #FFFFFF;
+
+  /* On-dark neutrals */
+  --on-dark:        #EAF2F7;
+  --on-dark-soft:   #A9C0D0;
+  --on-dark-line:   rgba(255,255,255,.14);
+
+  /* Type */
+  --font-display: 'Sora', 'Bahnschrift', 'Segoe UI', system-ui, sans-serif;
+  --font-body:    'Figtree', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Rhythm */
+  --max:   1200px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --section-y: clamp(72px, 10vw, 136px);
+  --radius: 14px;
+  --radius-lg: 22px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:clamp(16px,1.02vw,17.5px);
+  line-height:1.72;
+  color:var(--text);
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{ max-width:100%; display:block; }
+a{ color:var(--teal-deep); text-decoration:none; }
+a:hover{ color:var(--teal); }
+
+h1,h2,h3,h4{
+  font-family:var(--font-display);
+  font-weight:600;
+  line-height:1.12;
+  letter-spacing:-.022em;
+  margin:0 0 .5em;
+  color:var(--ink);
+}
+h1{ font-size:clamp(2.35rem,5.4vw,4.15rem); font-weight:600; letter-spacing:-.034em; }
+h2{ font-size:clamp(1.85rem,3.3vw,2.9rem); }
+h3{ font-size:clamp(1.14rem,1.5vw,1.32rem); font-weight:600; letter-spacing:-.012em; }
+p{ margin:0 0 1.15em; }
+p:last-child{ margin-bottom:0; }
+
+.wrap{ width:100%; max-width:var(--max); margin-inline:auto; padding-inline:var(--gutter); }
+.section{ padding-block:var(--section-y); }
+
+/* Eyebrow ---------------------------------------------------------------- */
+.eyebrow{
+  font-family:var(--font-display);
+  font-size:.735rem; font-weight:600;
+  letter-spacing:.19em; text-transform:uppercase;
+  color:var(--teal-deep);
+  display:flex; align-items:center; gap:.7em;
+  margin:0 0 1.15rem;
+}
+.eyebrow::before{ content:""; width:26px; height:2px; background:var(--amber); flex:none; }
+.eyebrow.on-dark{ color:var(--cyan-glow); }
+
+.lede{ font-size:clamp(1.075rem,1.5vw,1.28rem); line-height:1.65; color:var(--text-soft); }
+
+/* Buttons ---------------------------------------------------------------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.6em;
+  font-family:var(--font-display); font-size:.925rem; font-weight:600;
+  letter-spacing:.005em;
+  padding:.95em 1.85em; border-radius:100px; border:1.5px solid transparent;
+  cursor:pointer; transition:transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+  white-space:nowrap;
+}
+.btn:hover{ transform:translateY(-2px); }
+.btn-primary{ background:var(--amber); color:#20180A; box-shadow:0 6px 22px rgba(227,184,64,.28); }
+.btn-primary:hover{ background:#F0C956; color:#20180A; box-shadow:0 10px 30px rgba(227,184,64,.36); }
+.btn-ghost-light{ border-color:rgba(255,255,255,.42); color:#fff; }
+.btn-ghost-light:hover{ border-color:#fff; background:rgba(255,255,255,.09); color:#fff; }
+.btn-ghost{ border-color:var(--line); color:var(--ink); background:var(--white); }
+.btn-ghost:hover{ border-color:var(--teal); color:var(--teal-deep); }
+
+/* =======================================================================
+   HEADER  [WIX: Site Header]
+   ======================================================================= */
+.site-header{
+  position:fixed; inset:0 0 auto 0; z-index:60;
+  padding-block:16px;
+  transition:background .3s ease, box-shadow .3s ease, padding .3s ease, border-color .3s ease;
+  border-bottom:1px solid transparent;
+}
+.site-header .wrap{ display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.site-header.scrolled{
+  background:rgba(255,255,255,.93);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom-color:var(--line);
+  padding-block:11px;
+}
+.brand{ display:flex; align-items:center; }
+.brand img{ height:38px; width:auto; transition:opacity .25s ease; }
+.brand .logo-dark{ display:none; }
+.site-header.scrolled .brand .logo-light{ display:none; }
+.site-header.scrolled .brand .logo-dark{ display:block; }
+
+.nav{ display:flex; align-items:center; gap:clamp(18px,2.4vw,36px); }
+.nav a{
+  font-family:var(--font-display); font-size:.875rem; font-weight:500;
+  color:rgba(255,255,255,.86); position:relative; padding-block:4px;
+}
+.nav a::after{
+  content:""; position:absolute; left:0; bottom:0; height:1.5px; width:0;
+  background:var(--amber); transition:width .25s ease;
+}
+.nav a:hover::after{ width:100%; }
+.site-header.scrolled .nav a{ color:var(--text); }
+.site-header.scrolled .nav a:hover{ color:var(--ink); }
+.nav .btn{ padding:.62em 1.35em; font-size:.85rem; }
+
+.nav-toggle{ display:none; background:none; border:0; padding:8px; cursor:pointer; }
+.nav-toggle span{ display:block; width:22px; height:2px; background:#fff; margin:4px 0; transition:background .3s; }
+.site-header.scrolled .nav-toggle span{ background:var(--ink); }
+
+/* =======================================================================
+   HERO  [WIX: Section 1 — Strip with background image]
+   ======================================================================= */
+.hero{
+  position:relative; isolation:isolate;
+  min-height:min(92vh, 860px);
+  display:flex; align-items:center;
+  padding-block:clamp(140px,17vh,200px) clamp(80px,10vh,120px);
+  background:var(--abyss);
+  overflow:hidden;
+}
+.hero__media{
+  position:absolute; inset:0; z-index:-2;
+  background:url('assets/hero-cart.jpg') center right / cover no-repeat;
+}
+.hero__scrim{
+  position:absolute; inset:0; z-index:-1;
+  background:
+    linear-gradient(100deg, var(--abyss) 4%, rgba(8,25,42,.94) 34%, rgba(8,25,42,.62) 56%, rgba(8,25,42,.18) 78%),
+    linear-gradient(to top, rgba(8,25,42,.85), transparent 42%);
+}
+.hero__inner{ max-width:660px; }
+.hero h1{ color:#fff; margin-bottom:.42em; }
+.hero h1 .accent{
+  background:linear-gradient(96deg, var(--cyan-glow), var(--cyan) 55%, #6FA8D6);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero p{ color:var(--on-dark-soft); font-size:clamp(1.06rem,1.45vw,1.26rem); line-height:1.68; max-width:53ch; }
+.hero__cta{ display:flex; flex-wrap:wrap; gap:14px; margin-top:2.4rem; }
+
+.hero__scroll{
+  position:absolute; left:var(--gutter); bottom:34px; z-index:2;
+  display:flex; align-items:center; gap:11px;
+  font-family:var(--font-display); font-size:.7rem; font-weight:500;
+  letter-spacing:.17em; text-transform:uppercase; color:rgba(255,255,255,.5);
+}
+.hero__scroll i{ display:block; width:1px; height:34px; background:linear-gradient(var(--amber), transparent); animation:drop 2.1s ease-in-out infinite; }
+@keyframes drop{ 0%,100%{ opacity:.35; transform:scaleY(.6); transform-origin:top; } 50%{ opacity:1; transform:scaleY(1); transform-origin:top; } }
+
+/* =======================================================================
+   PILLAR STRIP  [WIX: Section 2 — 3-column strip]
+   ======================================================================= */
+.pillars{ background:var(--ink); border-top:1px solid var(--on-dark-line); }
+.pillars .wrap{
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1px; background:var(--on-dark-line);
+  padding-inline:0; max-width:none;
+}
+.pillar{ background:var(--ink); padding:clamp(30px,4vw,48px) clamp(22px,4vw,52px); }
+.pillar strong{
+  display:block; font-family:var(--font-display); font-weight:600;
+  font-size:clamp(1.02rem,1.35vw,1.18rem); color:#fff; letter-spacing:-.01em; margin-bottom:.45em;
+}
+.pillar span{ color:var(--on-dark-soft); font-size:.945rem; line-height:1.62; }
+
+/* =======================================================================
+   INTRO  [WIX: Section 3 — Two column text]
+   ======================================================================= */
+.intro__grid{ display:grid; grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr); gap:clamp(32px,6vw,88px); align-items:start; }
+.intro__grid h2{ margin-top:-.14em; }
+.rule{ width:56px; height:3px; background:var(--amber); border:0; margin:0 0 1.9rem; }
+
+/* =======================================================================
+   APPROACH  [WIX: Section 4 — Image + cards]
+   ======================================================================= */
+.approach{ background:var(--surface); border-block:1px solid var(--line); }
+.approach__head{ max-width:660px; margin-bottom:clamp(38px,5vw,62px); }
+.approach__grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.06fr); gap:clamp(30px,5vw,68px); align-items:center; }
+
+.figure{
+  border-radius:var(--radius-lg); overflow:hidden;
+  background:var(--abyss);
+  box-shadow:0 24px 60px -28px rgba(8,25,42,.5);
+  position:relative;
+}
+.figure img{ width:100%; height:100%; object-fit:cover; }
+.figure figcaption{
+  position:absolute; left:0; right:0; bottom:0;
+  padding:26px 26px 20px;
+  background:linear-gradient(to top, rgba(8,25,42,.92), transparent);
+  color:var(--on-dark-soft); font-size:.83rem; line-height:1.5;
+}
+
+.cards{ display:grid; gap:14px; }
+.card{
+  background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+  padding:clamp(22px,2.6vw,30px);
+  display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:start;
+  transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.card:hover{ border-color:#C9DCE6; box-shadow:0 14px 36px -20px rgba(12,36,56,.3); transform:translateY(-2px); }
+.card__num{
+  font-family:var(--font-display); font-size:.72rem; font-weight:700; letter-spacing:.1em;
+  color:var(--teal-deep); background:#E4F1F5; border-radius:8px;
+  width:34px; height:34px; display:flex; align-items:center; justify-content:center;
+}
+.card h3{ margin-bottom:.3em; }
+.card p{ color:var(--text-soft); font-size:.955rem; line-height:1.65; }
+
+/* =======================================================================
+   PIPELINE  [WIX: Section 5 — Table]
+   ======================================================================= */
+.pipe__head{ display:flex; flex-wrap:wrap; gap:20px 40px; align-items:end; justify-content:space-between; margin-bottom:clamp(30px,4vw,48px); }
+.pipe__head .lede{ max-width:46ch; }
+
+.table-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+table.pipeline{ width:100%; border-collapse:collapse; min-width:720px; }
+table.pipeline thead th{
+  font-family:var(--font-display); font-size:.7rem; font-weight:600;
+  letter-spacing:.15em; text-transform:uppercase; color:var(--text-faint);
+  text-align:left; padding:0 22px 14px 0; border-bottom:1.5px solid var(--ink);
+}
+table.pipeline tbody td{ padding:26px 22px 26px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+table.pipeline tbody tr:last-child td{ border-bottom:1px solid var(--line); }
+.prog-name{ font-family:var(--font-display); font-weight:600; font-size:1.06rem; color:var(--ink); letter-spacing:-.012em; }
+.prog-sub{ display:block; font-family:var(--font-body); font-weight:400; font-size:.86rem; color:var(--text-faint); letter-spacing:0; margin-top:3px; }
+.td-modality{ color:var(--text-soft); font-size:.955rem; }
+.td-focus{ color:var(--text-soft); font-size:.955rem; max-width:38ch; }
+
+.stage{
+  display:inline-flex; align-items:center; gap:.55em;
+  font-family:var(--font-display); font-size:.775rem; font-weight:600; letter-spacing:.03em;
+  padding:.42em 1em .42em .8em; border-radius:100px; white-space:nowrap;
+}
+.stage::before{ content:""; width:7px; height:7px; border-radius:50%; }
+.stage--p1{ background:#E4F1F5; color:#0F5468; }
+.stage--p1::before{ background:var(--teal); }
+.stage--pre{ background:var(--surface-2); color:#4A5B6B; }
+.stage--pre::before{ background:#9FB2C0; }
+
+/* Stage progress bar */
+.bar{ position:relative; height:5px; border-radius:100px; background:var(--surface-2); margin-top:14px; max-width:210px; overflow:hidden; }
+.bar i{ position:absolute; inset:0 auto 0 0; border-radius:100px; background:linear-gradient(90deg, var(--ocean), var(--teal) 60%, var(--cyan)); }
+
+.pipe__note{ margin-top:26px; font-size:.855rem; color:var(--text-faint); max-width:70ch; }
+
+/* =======================================================================
+   ACCESS BAND  [WIX: Section 6 — Dark strip]
+   ======================================================================= */
+.access{ position:relative; background:var(--ink); color:var(--on-dark); overflow:hidden; }
+.access::after{
+  content:""; position:absolute; right:-14%; top:-42%; width:64%; aspect-ratio:1;
+  background:radial-gradient(circle, rgba(69,194,199,.19), transparent 66%);
+  pointer-events:none;
+}
+.access .wrap{ position:relative; z-index:1; }
+.access h2{ color:#fff; max-width:19ch; }
+.access__grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(30px,5vw,80px); align-items:center; }
+.access p{ color:var(--on-dark-soft); }
+.access .quote{
+  font-family:var(--font-display); font-weight:300;
+  font-size:clamp(1.16rem,1.9vw,1.5rem); line-height:1.5; color:#fff;
+  border-left:2.5px solid var(--amber); padding-left:26px; margin:0 0 1.6rem;
+  letter-spacing:-.015em;
+}
+.access__list{ list-style:none; margin:0; padding:0; display:grid; gap:2px; }
+.access__list li{ display:flex; gap:16px; padding:19px 0; border-bottom:1px solid var(--on-dark-line); align-items:baseline; }
+.access__list li:first-child{ border-top:1px solid var(--on-dark-line); }
+.access__list b{ font-family:var(--font-display); font-size:.72rem; font-weight:700; letter-spacing:.14em; color:var(--amber); flex:none; width:26px; }
+.access__list span{ color:var(--on-dark-soft); font-size:.965rem; line-height:1.6; }
+.access__list strong{ color:#fff; font-weight:600; }
+
+/* =======================================================================
+   CONTACT  [WIX: Section 7 — Form + details]
+   ======================================================================= */
+.contact{ background:var(--surface); border-top:1px solid var(--line); }
+.contact__grid{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(34px,6vw,84px); align-items:start; }
+
+.contact__detail{ margin-top:2.2rem; display:grid; gap:2px; }
+.detail{ padding:17px 0; border-bottom:1px solid var(--line); }
+.detail:first-child{ border-top:1px solid var(--line); }
+.detail dt{
+  font-family:var(--font-display); font-size:.68rem; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--text-faint); margin-bottom:5px;
+}
+.detail dd{ margin:0; font-size:1rem; color:var(--ink); }
+.detail dd a{ font-weight:500; }
+
+form.enquiry{
+  background:var(--white); border:1px solid var(--line); border-radius:var(--radius-lg);
+  padding:clamp(26px,3.6vw,42px);
+  box-shadow:0 20px 50px -34px rgba(12,36,56,.34);
+}
+.field{ margin-bottom:18px; }
+.field label{
+  display:block; font-family:var(--font-display); font-size:.735rem; font-weight:600;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--text-soft); margin-bottom:7px;
+}
+.field input, .field select, .field textarea{
+  width:100%; font-family:var(--font-body); font-size:1rem; color:var(--text);
+  padding:.82em .95em; background:var(--white);
+  border:1.5px solid var(--line); border-radius:10px;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.field textarea{ min-height:128px; resize:vertical; line-height:1.6; }
+.field input:focus, .field select:focus, .field textarea:focus{
+  outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(27,121,148,.14);
+}
+.field-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.consent{ display:flex; gap:11px; align-items:flex-start; margin:22px 0; font-size:.855rem; color:var(--text-soft); line-height:1.55; }
+.consent input{ width:17px; height:17px; margin-top:3px; flex:none; accent-color:var(--teal); }
+form.enquiry .btn{ width:100%; }
+.form-note{ margin-top:14px; font-size:.79rem; color:var(--text-faint); text-align:center; }
+
+/* =======================================================================
+   FOOTER  [WIX: Site Footer]
+   ======================================================================= */
+.site-footer{ background:var(--abyss); color:var(--on-dark-soft); padding-block:clamp(48px,6vw,72px) 34px; }
+.site-footer .wrap{ display:grid; gap:34px; }
+.foot-top{ display:flex; flex-wrap:wrap; gap:30px 48px; align-items:start; justify-content:space-between; }
+.site-footer img{ height:46px; width:auto; }
+.foot-links{ display:flex; flex-wrap:wrap; gap:12px 30px; }
+.foot-links a{ color:var(--on-dark-soft); font-family:var(--font-display); font-size:.855rem; font-weight:500; }
+.foot-links a:hover{ color:#fff; }
+.foot-bottom{ border-top:1px solid var(--on-dark-line); padding-top:26px; display:flex; flex-wrap:wrap; gap:14px 36px; justify-content:space-between; align-items:baseline; }
+.foot-bottom p{ font-size:.79rem; color:#7794A8; margin:0; max-width:74ch; line-height:1.6; }
+
+/* =======================================================================
+   MOTION
+   ======================================================================= */
+.reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+.reveal.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){
+  .reveal{ opacity:1; transform:none; transition:none; }
+  html{ scroll-behavior:auto; }
+  .hero__scroll i{ animation:none; }
+}
+
+/* =======================================================================
+   RESPONSIVE
+   ======================================================================= */
+@media (max-width:960px){
+  .intro__grid, .approach__grid, .access__grid, .contact__grid{ grid-template-columns:1fr; }
+  .approach__grid .figure{ order:-1; max-height:340px; }
+  .pillars .wrap{ grid-template-columns:1fr; }
+  .access h2{ max-width:none; }
+}
+@media (max-width:768px){
+  .nav{
+    position:fixed; inset:0 0 auto 0; z-index:55;
+    flex-direction:column; align-items:stretch; gap:0;
+    background:var(--white); padding:86px var(--gutter) 30px;
+    border-bottom:1px solid var(--line);
+    transform:translateY(-102%); transition:transform .38s cubic-bezier(.4,0,.2,1);
+    box-shadow:0 20px 46px -26px rgba(12,36,56,.4);
+  }
+  .nav.open{ transform:none; }
+  .nav a{ color:var(--text) !important; padding:15px 0; border-bottom:1px solid var(--line); font-size:1rem; }
+  .nav a::after{ display:none; }
+  .nav .btn{ margin-top:18px; width:100%; padding:.9em 1.4em; font-size:.92rem; }
+  .nav-toggle{ display:block; z-index:60; }
+  .site-header.nav-open{ background:var(--white); border-bottom-color:transparent; }
+  .site-header.nav-open .brand .logo-light{ display:none; }
+  .site-header.nav-open .brand .logo-dark{ display:block; }
+  .site-header.nav-open .nav-toggle span{ background:var(--ink); }
+  .hero__media{ background-position:72% center; }
+  .hero__scrim{ background:linear-gradient(180deg, rgba(8,25,42,.9), rgba(8,25,42,.72) 46%, rgba(8,25,42,.93)); }
+  .field-row{ grid-template-columns:1fr; }
+  .foot-bottom{ flex-direction:column; }
+}
+@media (max-width:520px){
+  .card{ grid-template-columns:1fr; gap:14px; }
+  .hero__scroll{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header" id="header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Armyla home">
+      <img class="logo-light" src="assets/armyla-logo-white.png" alt="Armyla">
+      <img class="logo-dark"  src="assets/armyla-logo.png" alt="Armyla">
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="#approach">Approach</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#access">Access</a>
+      <a href="#contact" class="btn btn-primary">Contact us</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================= HERO ============================= -->
+<section class="hero" id="top">
+  <div class="hero__media" role="img" aria-label="Illustration of an engineered CAR-T cell engaging a leukemic blast"></div>
+  <div class="hero__scrim"></div>
+
+  <div class="wrap">
+    <div class="hero__inner">
+      <p class="eyebrow on-dark">Clinical-stage biotechnology</p>
+      <h1>Conquering <span class="accent">acute&nbsp;myeloid leukemia.</span></h1>
+      <p>
+        Armyla is engineering a novel-target CAR-T platform to eradicate the treatment-resistant
+        leukemic populations that drive relapse — and to deliver durable, curative remission
+        at a cost and speed the world can actually reach.
+      </p>
+      <div class="hero__cta">
+        <a href="#contact" class="btn btn-primary">Contact us</a>
+        <a href="#approach" class="btn btn-ghost-light">Our approach</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true"><i></i> Scroll</div>
+</section>
+
+<!-- =========================== PILLARS ============================ -->
+<section class="pillars">
+  <div class="wrap">
+    <div class="pillar reveal">
+      <strong>Novel-target CAR-T</strong>
+      <span>Engineered precision against the escape populations that survive standard of care.</span>
+    </div>
+    <div class="pillar reveal">
+      <strong>Durable remission</strong>
+      <span>Armored, dual-antigen design built to close the antigen-loss relapse pathway.</span>
+    </div>
+    <div class="pillar reveal">
+      <strong>Built for access</strong>
+      <span>Manufacturing and delivery re-engineered for shorter turnaround and global reach.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ INTRO ============================= -->
+<section class="section" id="about">
+  <div class="wrap intro__grid">
+    <div class="reveal">
+      <p class="eyebrow">Who we are</p>
+      <h2>The most aggressive adult leukemia deserves a more aggressive answer.</h2>
+    </div>
+    <div class="reveal">
+      <hr class="rule">
+      <p class="lede">
+        Armyla is a clinical-stage biotechnology company dedicated to conquering acute myeloid
+        leukemia — the most aggressive and lethal adult leukemia.
+      </p>
+      <p>
+        We are fighting AML with a novel-target CAR-T platform, engineered to eradicate
+        treatment-resistant leukemic populations and achieve durable, curative remissions.
+        Our programs are designed around the biology that has defeated previous approaches:
+        antigen escape, on-target toxicity, and a hostile bone-marrow microenvironment.
+      </p>
+      <p>
+        But breakthrough biology alone does not reach patients. Armyla is built to bring scalable,
+        cost-effective cell therapy directly to the people who need it — confronting the industry's
+        greatest bottleneck head-on.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== APPROACH =========================== -->
+<section class="section approach" id="approach">
+  <div class="wrap">
+    <div class="approach__head reveal">
+      <p class="eyebrow">Our approach</p>
+      <h2>Engineered for the cells that survive everything else.</h2>
+      <p class="lede">
+        Relapse in AML is not a failure of intent — it is a failure of coverage. Our platform is
+        designed so that the populations which escape one mechanism cannot escape the next.
+      </p>
+    </div>
+
+    <div class="approach__grid">
+      <figure class="figure reveal">
+        <img src="assets/synapse-cart-crop.jpg"
+             alt="An engineered CAR-T cell forming an immune synapse with a target leukemic cell">
+        <figcaption>Engineered immune synapse — CAR-T engagement of a target leukemic blast.</figcaption>
+      </figure>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card__num">01</div>
+          <div>
+            <h3>Novel-target precision</h3>
+            <p>
+              A target selected to address treatment-resistant escape populations, engineered for
+              synergy with standard of care rather than competition with it.
+            </p>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__num">02</div>
+          <div>
+            <h3>Armored dual-antigen platform</h3>
+            <p>
+              OR-logic antigen recognition closes the antigen-loss route to relapse, paired with
+              armoring that sustains potent signaling inside a suppressive marrow niche.
+            </p>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__num">03</div>
+          <div>
+            <h3>Manufacturing as strategy</h3>
+            <p>
+              Novel approaches to manufacturing and delivery that dramatically reduce turnaround
+              time — treating scalability as a design requirement, not an afterthought.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== PIPELINE =========================== -->
+<section class="section" id="pipeline">
+  <div class="wrap">
+    <div class="pipe__head reveal">
+      <div>
+        <p class="eyebrow">Pipeline</p>
+        <h2 style="margin-bottom:0">Two programs. One disease.</h2>
+      </div>
+      <p class="lede">
+        Both programs target acute myeloid leukemia through complementary mechanisms.
+        Targets remain undisclosed.
+      </p>
+    </div>
+
+    <div class="table-scroll reveal">
+      <table class="pipeline">
+        <thead>
+          <tr>
+            <th scope="col" style="width:23%">Program</th>
+            <th scope="col" style="width:26%">Modality / Target</th>
+            <th scope="col" style="width:22%">Stage</th>
+            <th scope="col">Strategic focus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="prog-name">Program 1</span>
+              <span class="prog-sub">Target undisclosed</span>
+            </td>
+            <td class="td-modality">Novel-target CAR-T<br>+ standard-of-care synergy</td>
+            <td>
+              <span class="stage stage--p1">Phase 1</span>
+              <div class="bar" aria-hidden="true"><i style="width:52%"></i></div>
+            </td>
+            <td class="td-focus">
+              Target precision addressing treatment-resistant escape populations.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="prog-name">Program 2</span>
+              <span class="prog-sub">Target undisclosed</span>
+            </td>
+            <td class="td-modality">Armored dual-antigen<br>CAR-T platform</td>
+            <td>
+              <span class="stage stage--pre">Preclinical</span>
+              <div class="bar" aria-hidden="true"><i style="width:24%"></i></div>
+            </td>
+            <td class="td-focus">
+              Antigen-loss avoidance (OR-logic) paired with potent, sustained signaling.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="pipe__note">
+      Armyla's product candidates are investigational and have not been approved by the FDA, EMA
+      or any other regulatory authority. Safety and efficacy have not been established.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ ACCESS ============================ -->
+<section class="section access" id="access">
+  <div class="wrap access__grid">
+    <div class="reveal">
+      <p class="eyebrow on-dark">Access &amp; affordability</p>
+      <h2>The bottleneck isn't the science.</h2>
+      <blockquote class="quote">
+        A therapy that cannot be manufactured quickly, affordably and at scale is not yet a cure.
+      </blockquote>
+      <p>
+        Cell therapy has proven what it can do. What it has not yet proven is that it can reach
+        the patients who need it — in time, and at a price health systems can sustain. Armyla is
+        directly confronting the industry's greatest bottleneck: accessibility and affordability.
+      </p>
+    </div>
+
+    <ul class="access__list reveal">
+      <li>
+        <b>01</b>
+        <span><strong>Shorter turnaround.</strong> Novel manufacturing approaches compress the
+        time between apheresis and infusion — the window in which aggressive disease progresses.</span>
+      </li>
+      <li>
+        <b>02</b>
+        <span><strong>Lower cost of goods.</strong> Process design that attacks the economics of
+        cell therapy at the source, rather than absorbing them into price.</span>
+      </li>
+      <li>
+        <b>03</b>
+        <span><strong>Global reach.</strong> A delivery model built to extend beyond a small number
+        of specialist centres in high-income markets.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ CONTACT =========================== -->
+<section class="section contact" id="contact">
+  <div class="wrap contact__grid">
+    <div class="reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's talk.</h2>
+      <p class="lede">
+        We welcome enquiries from investors, clinical collaborators, manufacturing partners and
+        prospective team members.
+      </p>
+
+      <dl class="contact__detail">
+        <div class="detail">
+          <dt>General &amp; partnering</dt>
+          <dd><a href="mailto:contact@armyla.com">contact@armyla.com</a></dd>
+        </div>
+        <div class="detail">
+          <dt>Investor relations</dt>
+          <dd><a href="mailto:investors@armyla.com">investors@armyla.com</a></dd>
+        </div>
+        <div class="detail">
+          <dt>Follow</dt>
+          <dd><a href="https://www.linkedin.com/company/armyla" target="_blank" rel="noopener">LinkedIn</a></dd>
+        </div>
+      </dl>
+    </div>
+
+    <form class="enquiry reveal" id="enquiryForm"
+          name="enquiry"
+          method="POST"
+          action="/thanks.html"
+          data-netlify="true"
+          data-netlify-honeypot="bot-field">
+
+      <!-- Netlify needs these two to route the submission -->
+      <input type="hidden" name="form-name" value="enquiry">
+      <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-org">Organisation</label>
+          <input type="text" id="f-org" name="organisation" autocomplete="organization">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input type="email" id="f-email" name="email" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="f-type">Nature of enquiry</label>
+        <select id="f-type" name="enquiryType">
+          <option>Investment / partnering</option>
+          <option>Scientific collaboration</option>
+          <option>Manufacturing &amp; supply</option>
+          <option>Careers</option>
+          <option>Media</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f-msg">Message</label>
+        <textarea id="f-msg" name="message" required></textarea>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="f-consent" name="consent" value="yes" required>
+        <span>I consent to Armyla storing the details above in order to respond to this enquiry.</span>
+      </label>
+
+      <button type="submit" class="btn btn-primary">Send enquiry</button>
+      <p class="form-note" id="formNote">We aim to respond within two business days.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <img src="assets/armyla-logo-white.png" alt="Armyla">
+      <nav class="foot-links">
+        <a href="#about">About</a>
+        <a href="#approach">Approach</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#access">Access</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p>
+        © <span id="yr">2026</span> Armyla. All rights reserved. &nbsp;·&nbsp;
+        This website is for informational purposes only and does not constitute medical advice or
+        an offer to sell securities. Product candidates described are investigational.
+      </p>
+      <p><a href="#top" style="color:var(--on-dark-soft)">Back to top ↑</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header = document.getElementById('header');
+  var nav    = document.getElementById('nav');
+  var toggle = document.getElementById('navToggle');
+
+  // Header background on scroll
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 24); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  // Mobile nav
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    header.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      header.classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  // Scroll reveal
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el, i){
+      el.style.transitionDelay = (i % 3) * 90 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // Year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Contact form posts natively to Netlify Forms — no JS needed.
+
+})();
+</script>
+</body>
+</html>
