@@ -431,6 +431,9 @@ form.enquiry .btn{ width:100%; }
   .card{ grid-template-columns:1fr; gap:14px; }
   .hero__scroll{ display:none; }
 }
+
+/* Sections hidden for now (not deleted): remove data-hide from an element, or this rule, to show it again. */
+[data-hide]{display:none!important}
 </style>
 </head>
 <body>
@@ -448,9 +451,9 @@ form.enquiry .btn{ width:100%; }
     </button>
 
     <nav class="nav" id="nav">
-      <a href="#approach">Approach</a>
-      <a href="#pipeline">Pipeline</a>
-      <a href="#access">Access</a>
+      <a data-hide href="#approach">Approach</a>
+      <a data-hide href="#pipeline">Pipeline</a>
+      <a data-hide href="#access">Access</a>
       <a href="#contact" class="btn btn-primary">Contact us</a>
     </nav>
   </div>
@@ -472,7 +475,7 @@ form.enquiry .btn{ width:100%; }
       </p>
       <div class="hero__cta">
         <a href="#contact" class="btn btn-primary">Contact us</a>
-        <a href="#approach" class="btn btn-ghost-light">Our approach</a>
+        <a data-hide href="#approach" class="btn btn-ghost-light">Our approach</a>
       </div>
     </div>
   </div>
@@ -481,7 +484,7 @@ form.enquiry .btn{ width:100%; }
 </section>
 
 <!-- =========================== PILLARS ============================ -->
-<section class="pillars">
+<section data-hide class="pillars">
   <div class="wrap">
     <div class="pillar reveal">
       <strong>Novel-target CAR-T</strong>
@@ -499,7 +502,7 @@ form.enquiry .btn{ width:100%; }
 </section>
 
 <!-- ============================ INTRO ============================= -->
-<section class="section" id="about">
+<section data-hide class="section" id="about">
   <div class="wrap intro__grid">
     <div class="reveal">
       <p class="eyebrow">Who we are</p>
@@ -527,7 +530,7 @@ form.enquiry .btn{ width:100%; }
 </section>
 
 <!-- =========================== APPROACH =========================== -->
-<section class="section approach" id="approach">
+<section data-hide class="section approach" id="approach">
   <div class="wrap">
     <div class="approach__head reveal">
       <p class="eyebrow">Our approach</p>
@@ -584,7 +587,7 @@ form.enquiry .btn{ width:100%; }
 </section>
 
 <!-- =========================== PIPELINE =========================== -->
-<section class="section" id="pipeline">
+<section data-hide class="section" id="pipeline">
   <div class="wrap">
     <div class="pipe__head reveal">
       <div>
@@ -648,7 +651,7 @@ form.enquiry .btn{ width:100%; }
 </section>
 
 <!-- ============================ ACCESS ============================ -->
-<section class="section access" id="access">
+<section data-hide class="section access" id="access">
   <div class="wrap access__grid">
     <div class="reveal">
       <p class="eyebrow on-dark">Access &amp; affordability</p>
@@ -762,10 +765,10 @@ form.enquiry .btn{ width:100%; }
     <div class="foot-top">
       <img src="assets/armyla-logo-white.png" alt="Armyla">
       <nav class="foot-links">
-        <a href="#about">About</a>
-        <a href="#approach">Approach</a>
-        <a href="#pipeline">Pipeline</a>
-        <a href="#access">Access</a>
+        <a data-hide href="#about">About</a>
+        <a data-hide href="#approach">Approach</a>
+        <a data-hide href="#pipeline">Pipeline</a>
+        <a data-hide href="#access">Access</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
